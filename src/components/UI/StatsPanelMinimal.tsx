@@ -1,32 +1,34 @@
-import { usePetStore } from '../../stores/petStore'
+import { useShallow } from "zustand/react/shallow";
+import { usePetStore } from "../../stores/petStore";
 
-const clampStat = (value: number) => Math.min(100, Math.max(0, value))
+const clampStat = (value: number) => Math.min(100, Math.max(0, value));
 
 export default function StatsPanelMinimal() {
-  const { petName, hunger, happiness, health } = usePetStore((state) => ({
-    petName: state.petName,
-    hunger: state.hunger,
-    happiness: state.happiness,
-    health: state.health,
-  }))
+  const { petName, hunger, happiness, health } = usePetStore(
+    useShallow((state) => ({
+      petName: state.petName,
+      hunger: state.hunger,
+      happiness: state.happiness,
+      health: state.health,
+    })),
+  );
 
   const getBarColor = (value: number) => {
-    if (value > 70) return 'bg-emerald-500'
-    if (value > 30) return 'bg-yellow-500'
-    return 'bg-red-500'
-  }
+    if (value > 70) return "bg-emerald-500";
+    if (value > 30) return "bg-yellow-500";
+    return "bg-red-500";
+  };
 
   const stats = [
-    { label: 'Hunger', value: clampStat(hunger), icon: 'i-carbon-restaurant' },
-    { label: 'Happiness', value: clampStat(happiness), icon: 'i-carbon-favorite' },
-    { label: 'Health', value: clampStat(health), icon: 'i-carbon-activity' },
-  ]
+    { label: "Hunger", value: clampStat(hunger), icon: "i-carbon-restaurant" },
+    { label: "Happiness", value: clampStat(happiness), icon: "i-carbon-favorite" },
+    { label: "Health", value: clampStat(health), icon: "i-carbon-activity" },
+  ];
 
   return (
     <div className="w-full md:w-80">
       {/* Glass Container */}
       <div className="backdrop-blur-lg bg-gray-800/80 rounded-2xl p-4 md:p-6 border border-white/10 shadow-2xl">
-        
         {/* Pet Name & Status */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
@@ -34,7 +36,7 @@ export default function StatsPanelMinimal() {
             <h2 className="text-white text-xl font-bold tracking-tight">{petName}</h2>
           </div>
           <span className="text-white/60 text-sm">
-            {health > 70 ? 'Healthy' : health > 30 ? 'OK' : 'Needs Care'}
+            {health > 70 ? "Healthy" : health > 30 ? "OK" : "Needs Care"}
           </span>
         </div>
 
@@ -50,10 +52,10 @@ export default function StatsPanelMinimal() {
                 </div>
                 <span className="text-white font-semibold">{Math.round(value)}%</span>
               </div>
-              
+
               {/* Progress Bar */}
               <div className="relative h-2 bg-white/10 rounded-full overflow-hidden">
-                <div 
+                <div
                   className={`h-full ${getBarColor(value)} transition-all duration-500 ease-out rounded-full`}
                   style={{ width: `${value}%` }}
                 />
@@ -63,5 +65,5 @@ export default function StatsPanelMinimal() {
         </div>
       </div>
     </div>
-  )
+  );
 }

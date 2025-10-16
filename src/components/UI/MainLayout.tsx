@@ -1,19 +1,22 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
 
 interface MainLayoutProps {
-  children: ReactNode
-  statsPanel: ReactNode
-  actionBar: ReactNode
-  shopPanel?: ReactNode
+  children: ReactNode;
+  statsPanel: ReactNode;
+  actionBar: ReactNode;
+  shopPanel?: ReactNode;
 }
 
-export default function MainLayout({ children, statsPanel, actionBar, shopPanel }: MainLayoutProps) {
+export default function MainLayout({
+  children,
+  statsPanel,
+  actionBar,
+  shopPanel,
+}: MainLayoutProps) {
   return (
     <div className="relative w-screen h-screen overflow-hidden bg-gray-800">
       {/* 3D Viewport - Central Focus */}
-      <div className="absolute inset-0 z-0">
-        {children}
-      </div>
+      <div className="absolute inset-0 z-0">{children}</div>
 
       {/* Stats Panel - Top Left/Full Width Mobile */}
       <div className="absolute top-0 left-0 right-0 md:right-auto md:top-4 md:left-4 z-20 p-4 md:p-0">
@@ -21,9 +24,7 @@ export default function MainLayout({ children, statsPanel, actionBar, shopPanel 
       </div>
 
       {/* Action Bar - Bottom Full Width */}
-      <div className="absolute bottom-0 left-0 right-0 z-20 p-4">
-        {actionBar}
-      </div>
+      <div className="absolute bottom-0 left-0 right-0 z-20 p-4">{actionBar}</div>
 
       {/* Shop Panel - Right Side Desktop, Full Screen Mobile */}
       {shopPanel && (
@@ -32,5 +33,5 @@ export default function MainLayout({ children, statsPanel, actionBar, shopPanel 
         </div>
       )}
     </div>
-  )
+  );
 }
