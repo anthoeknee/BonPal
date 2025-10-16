@@ -1,8 +1,16 @@
+export interface PetTraits {
+  species: string
+  color: string
+  personality: 'playful' | 'gentle' | 'curious'
+  favoriteFood: string
+}
+
 export interface PetActions {
   feed: () => void
   play: () => void
   clean: () => void
-  decayStats: () => void
+  decayStats: (elapsedSeconds?: number) => void
+  reset: () => void
 }
 
 export interface PetState {
@@ -10,13 +18,19 @@ export interface PetState {
   hunger: number
   happiness: number
   health: number
+  lastInteraction: number
+  traits: PetTraits
   actions: PetActions
 }
 
 export interface GameActions {
+  tick: () => void
   updateTick: (timestamp: number) => void
-  tick: (deltaSeconds: number) => void
   togglePause: () => void
+  setPaused: (isPaused: boolean) => void
+  saveGame: () => void
+  loadGame: () => void
+  reset: () => void
 }
 
 export interface GameState {
@@ -25,3 +39,6 @@ export interface GameState {
   tickCount: number
   actions: GameActions
 }
+
+export type PetSnapshot = Omit<PetState, 'actions'>
+export type GameSnapshot = Omit<GameState, 'actions'>
