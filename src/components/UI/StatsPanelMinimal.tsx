@@ -1,7 +1,14 @@
 import { usePetStore } from '../../stores/petStore'
 
+const clampStat = (value: number) => Math.min(100, Math.max(0, value))
+
 export default function StatsPanelMinimal() {
-  const { petName = 'PodPal', hunger, happiness, health } = usePetStore()
+  const { petName, hunger, happiness, health } = usePetStore((state) => ({
+    petName: state.petName,
+    hunger: state.hunger,
+    happiness: state.happiness,
+    health: state.health,
+  }))
 
   const getBarColor = (value: number) => {
     if (value > 70) return 'bg-emerald-500'
@@ -10,9 +17,9 @@ export default function StatsPanelMinimal() {
   }
 
   const stats = [
-    { label: 'Hunger', value: hunger, icon: 'i-carbon-restaurant' },
-    { label: 'Happy', value: happiness, icon: 'i-carbon-favorite' },
-    { label: 'Health', value: health, icon: 'i-carbon-activity' },
+    { label: 'Hunger', value: clampStat(hunger), icon: 'i-carbon-restaurant' },
+    { label: 'Happiness', value: clampStat(happiness), icon: 'i-carbon-favorite' },
+    { label: 'Health', value: clampStat(health), icon: 'i-carbon-activity' },
   ]
 
   return (
@@ -41,7 +48,7 @@ export default function StatsPanelMinimal() {
                   <div className={`${icon} w-4 h-4`} />
                   <span className="font-medium">{label}</span>
                 </div>
-                <span className="text-white font-semibold">{value}%</span>
+                <span className="text-white font-semibold">{Math.round(value)}%</span>
               </div>
               
               {/* Progress Bar */}
